@@ -2,32 +2,55 @@ const express = require('express');
 const bodyParser = require('body-parser');
 const supabaseClient = require('@supabase/supabase-js');
 const dotenv = require('dotenv');
+const path = require('path');
+
+dotenv.config();
 
 const app = express();
-const port = 3000;
-dotenv.config()
-app.use(bodyParser.json());
-app.use(express.static(__dirname));
+const port = process.env.PORT || 3000;
 
-// Supabase connection
+app.use(bodyParser.json());
+
+app.use(express.static(path.join(__dirname)));
+
+
 const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_KEY;
 const supabase = supabaseClient.createClient(supabaseUrl, supabaseKey);
 
-// WMATA API key
+
 const wmataKey = process.env.WMATA_API_KEY;
 
-// Test route
+
 app.get('/', (req, res) => {
-  res.sendFile(__dirname + '/index.html');
+  res.sendFile(path.join(__dirname, 'index.html'));
 });
 
-// GET favorite stations from Supabase
+app.get('/index.html', (req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
+
+app.get('/about.html', (req, res) => {
+  res.sendFile(path.join(__dirname, 'about.html'));
+});
+
+app.get('/tracker.html', (req, res) => {
+  res.sendFile(path.join(__dirname, 'tracker.html'));
+});
+
+app.get('/style.css', (req, res) => {
+  res.sendFile(path.join(__dirname, 'style.css'));
+});
+
+app.get('/script.js', (req, res) => {
+  res.sendFile(path.join(__dirname, 'script.js'));
+});
+
 app.get('/api/favorites', async (req, res) => {
   console.log('Getting favorite stations from Supabase');
 
   const { data, error } = await supabase
-    .from('Station_') // make sure this matches your exact Supabase table name
+    .from('station')
     .select('*');
 
   if (error) {
@@ -38,7 +61,6 @@ app.get('/api/favorites', async (req, res) => {
   }
 });
 
-// POST a new favorite station to Supabase
 app.post('/api/favorites', async (req, res) => {
   console.log('Adding favorite station');
   console.log('Request body:', req.body);
@@ -54,7 +76,7 @@ app.post('/api/favorites', async (req, res) => {
   }
 
   const { data, error } = await supabase
-    .from('Station_') // make sure this matches your exact Supabase table name
+    .from('station')
     .insert({
       station_name: stationName,
       station_code: stationCode,
@@ -94,6 +116,7 @@ app.get('/api/trains', async (req, res) => {
     });
   }
 });
+
 
 app.listen(port, () => {
   console.log(`DMV Metro Tracker backend is available on port: ${port}`);

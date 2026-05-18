@@ -1,4 +1,3 @@
-// Load WMATA train data from backend
 async function loadTrainData() {
   const trainResults = document.getElementById('trainResults');
 
@@ -35,7 +34,7 @@ async function loadTrainData() {
   }
 }
 
-// Create chart using Chart.js
+
 function createTrainChart(trains) {
   const chartCanvas = document.getElementById('trainChart');
 
@@ -66,7 +65,7 @@ function createTrainChart(trains) {
   });
 }
 
-// Load saved stations from Supabase through backend
+
 async function loadFavorites() {
   const favoritesList = document.getElementById('favoritesList');
 
@@ -98,7 +97,7 @@ async function loadFavorites() {
   }
 }
 
-// Save a new favorite station to Supabase through backend
+
 async function saveFavoriteStation(event) {
   event.preventDefault();
 
@@ -158,9 +157,9 @@ async function saveFavoriteStation(event) {
     });
   }
 }
-// Event listeners
 
-// Event Listeners
+
+
 document.addEventListener('DOMContentLoaded', () => {
   const loadTrainsBtn = document.getElementById('loadTrainsBtn');
   const loadFavoritesBtn = document.getElementById('loadFavoritesBtn');

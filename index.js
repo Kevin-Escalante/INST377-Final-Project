@@ -10,17 +10,13 @@ const app = express();
 const port = process.env.PORT || 3000;
 
 app.use(bodyParser.json());
-
 app.use(express.static(path.join(__dirname)));
-
 
 const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_KEY;
 const supabase = supabaseClient.createClient(supabaseUrl, supabaseKey);
 
-
 const wmataKey = process.env.WMATA_API_KEY;
-
 
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
@@ -50,7 +46,7 @@ app.get('/api/favorites', async (req, res) => {
   console.log('Getting favorite stations from Supabase');
 
   const { data, error } = await supabase
-    .from('station')
+    .from('Station_')
     .select('*');
 
   if (error) {
@@ -76,7 +72,7 @@ app.post('/api/favorites', async (req, res) => {
   }
 
   const { data, error } = await supabase
-    .from('station')
+    .from('Station_')
     .insert({
       station_name: stationName,
       station_code: stationCode,
@@ -92,7 +88,6 @@ app.post('/api/favorites', async (req, res) => {
   }
 });
 
-// GET train positions from WMATA
 app.get('/api/trains', async (req, res) => {
   console.log('Getting train positions from WMATA');
 
@@ -116,7 +111,6 @@ app.get('/api/trains', async (req, res) => {
     });
   }
 });
-
 
 app.listen(port, () => {
   console.log(`DMV Metro Tracker backend is available on port: ${port}`);

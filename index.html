@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DMV Metro Tracker</title>
+
+  <!-- AOS Library -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <h1>DMV Metro Tracker</h1>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="tracker.html">Tracker</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="home-page">
+    <section class="hero" data-aos="fade-up">
+      <h2>See Metro train movement more clearly</h2>
+      <p>
+        DMV Metro Tracker helps riders understand where trains are located using
+        simple visuals, icons, and live WMATA train position data.
+      </p>
+      <a class="button" href="tracker.html">Open Tracker</a>
+    </section>
+
+    <section class="info-card" data-aos="fade-up">
+      <h3>Why this matters</h3>
+      <p>
+        Metro riders often rely only on countdown times. This project focuses on
+        showing train position visually so riders can feel more informed while waiting.
+      </p>
+    </section>
+
+    <section class="info-card" data-aos="fade-up">
+      <h3>Built with live data</h3>
+      <p>
+        This app uses a Node.js backend, Supabase for saved stations, and the WMATA
+        Train Positions API for real-time train information.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>INST377 Final Project | Kevin Escalante</p>
+  </footer>
+
+  <!-- AOS Library -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tracker | DMV Metro Tracker</title>
+
+  <!-- Chart.js Library -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- SweetAlert2 Library -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <h1>DMV Metro Tracker</h1>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="tracker.html">Tracker</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-container">
+    <section class="info-card">
+      <h2>Station Screen Tracker</h2>
+      <p>
+        This screen is designed for riders waiting inside a Metro station. The rider can select
+        a station, and the display shows a simple visual of the previous station, current station,
+        and next station.
+      </p>
+
+      <p class="tracker-note">
+        Note: The train icon is a visual simulation. The live WMATA train data is shown below,
+        but the icon does not currently map exact circuit IDs to the station line.
+      </p>
+
+      <label for="selectedStation">Station Display</label>
+      <select id="selectedStation">
+        <option value="College Park-U of MD">College Park-U of MD</option>
+        <option value="Metro Center">Metro Center</option>
+        <option value="Gallery Place / Chinatown">Gallery Place / Chinatown</option>
+        <option value="Union Station">Union Station</option>
+      </select>
+
+      <div class="metro-line-view">
+        <div class="station-row">
+          <span>Previous Station</span>
+          <span id="stationLabel">College Park-U of MD</span>
+          <span>Next Station</span>
+        </div>
+
+        <div class="line-track">
+          <span class="train-icon">🚆</span>
+          <span class="current-station">📍</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-card">
+      <h2>Live Train Data</h2>
+      <p>This section loads real train position data from WMATA through the backend.</p>
+      <button id="loadTrainsBtn">Load Train Data</button>
+      <div id="trainResults"></div>
+    </section>
+
+    <section class="info-card">
+      <h2>Live Train Direction Chart</h2>
+      <p>
+        This chart appears after loading live train data and compares how many trains
+        are traveling in each direction.
+      </p>
+      <canvas id="trainChart"></canvas>
+    </section>
+
+    <section class="info-card">
+      <h2>Saved Stations</h2>
+      <button id="loadFavoritesBtn">Load Saved Stations</button>
+      <div id="favoritesList"></div>
+    </section>
+
+    <section class="info-card">
+      <h2>Save a Favorite Station</h2>
+
+      <form id="favoriteForm">
+        <label for="stationName">Station Name</label>
+        <input type="text" id="stationName" placeholder="Example: Metro Center" required />
+
+        <label for="stationCode">Station Code</label>
+        <input type="text" id="stationCode" placeholder="Example: A01" />
+
+        <label for="lineCode">Line Code</label>
+        <input type="text" id="lineCode" placeholder="Example: RD" />
+
+        <button type="submit">Save Station</button>
+        <p id="saveMessage"></p>
+      </form>
+    </section>
+
+    <section class="info-card">
+      <h2>Icon Guide</h2>
+      <p>🚆 = Train position</p>
+      <p>➡️ = Direction of travel</p>
+      <p>📍 = Station location</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>INST377 Final Project | Kevin Escalante</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
